@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Janice E. Holliman — Author Website
+
+Premium, story-first site for author Janice E. Holliman (*I Am A Survivor*, *My Garden of
+Roses*), built with Next.js (App Router), TypeScript, Tailwind CSS v4, and Framer Motion.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # fill in real values, see below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All real content (books, pricing, reviews, media, author bio/contact) lives in typed data
+files under `/content`. Update those files rather than editing page markup when copy, prices,
+or links change. Book/media images are currently placeholder blocks (`components/ui/
+PlaceholderImage.tsx`) — swap them for real `next/image` usage once high-res cover art and an
+author portrait are available.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example`. None are required for the site to build and run — the contact form and
+newsletter capture degrade gracefully (visible error state) until configured.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | Public POST endpoint the newsletter band submits `{ email }` to — point at a Google Apps Script Web App backed by a Sheet, or a provider like Buttondown/ConvertKit. |
+| `RESEND_API_KEY` | API key for [Resend](https://resend.com), used by `app/api/contact/route.ts` to send contact form submissions. |
+| `CONTACT_TO_EMAIL` | Inbox address that receives contact form submissions. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Required DNS / hosting redirects
 
-## Deploy on Vercel
+The old book subdomains are retired and folded into `/books/[slug]` on the main domain.
+Configure **301 redirects** at the DNS/host level (Vercel project settings, or your DNS
+provider) once this site is live on `janiceeholliman.com`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `iamasurvivor.janiceeholliman.com` → `https://janiceeholliman.com/books/i-am-a-survivor`
+- `mygardenofroses.janiceeholliman.com` → `https://janiceeholliman.com/books/my-garden-of-roses`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture notes
+
+- Design tokens are CSS variables in `app/globals.css`, exposed to Tailwind via `@theme
+  inline`. The hub uses the base tokens; each book page sets `data-theme="survivor"` or
+  `data-theme="roses"` on its root element to recolor shared components (buttons, pricing
+  cards, badges) without duplicating markup.
+- `Reveal` (`components/ui/Reveal.tsx`) wraps scroll-triggered motion and respects
+  `prefers-reduced-motion` via Framer Motion's `useReducedMotion`.
+- `VideoEmbed` is a click-to-load YouTube facade (poster image + iframe on demand) to keep
+  the media page and video-heavy sections fast.
+- SEO: per-route `Metadata` exports, `Person` JSON-LD in the root layout, `Book` JSON-LD on
+  each book page, `app/sitemap.ts`, and `app/robots.ts`.
+
+## Deploy
+
+Deploy target is Vercel. `npm run build` followed by `npm run start` locally reproduces the
+production build.
