@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { author } from "@/content/author";
@@ -10,13 +11,19 @@ export default function Footer() {
       <Container className="py-12">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <p className="font-display text-lg font-medium">{author.name}</p>
-            <p className="mt-2 text-sm text-muted leading-relaxed">
+            <Image
+              src="/jeh-logo.png"
+              alt="Janice E. Holliman Publishing"
+              width={317}
+              height={140}
+              className="h-auto w-72"
+            />
+            <p className="mt-4 text-sm text-muted leading-relaxed">
               {author.shortBio}
             </p>
           </div>
 
-          <div>
+          <div className="sm:pt-36 sm:text-right">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted">
               Contact
             </p>
@@ -36,7 +43,7 @@ export default function Footer() {
             </address>
           </div>
 
-          <div>
+          <div className="sm:pt-36 sm:text-right">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted">
               Connect
             </p>
