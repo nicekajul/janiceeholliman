@@ -10,11 +10,12 @@ import DriveVideoEmbed from "@/components/ui/DriveVideoEmbed";
 import NewsletterCapture from "@/components/ui/NewsletterCapture";
 import { books, getBookBySlug } from "@/content/books";
 import { reviews } from "@/content/reviews";
-import { getFeaturedMedia } from "@/content/media";
+import { getFeaturedMedia, mediaItems } from "@/content/media";
 import { videoTestimonials } from "@/content/testimonials";
 
 export default function Home() {
   const featuredMedia = getFeaturedMedia();
+  const shortFilm = mediaItems.find((item) => item.id === "short-film");
   const featuredReviews = reviews.slice(0, 3);
   const featuredTestimonial = videoTestimonials[0];
   const testimonialBook = featuredTestimonial
@@ -93,6 +94,27 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+
+      {shortFilm && (
+        <section className="py-20 border-t border-border">
+          <Container>
+            <Reveal>
+              <SectionHeading
+                eyebrow="Short Film"
+                title="I Am a Survivor — the film"
+                description="Her memoir, brought to the screen."
+                align="center"
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="mt-10 mx-auto max-w-3xl">
+                <VideoEmbed youtubeId={shortFilm.youtubeId} title={shortFilm.title} />
+                <p className="mt-4 text-center font-display text-lg">{shortFilm.title}</p>
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+      )}
 
       <section className="py-20 border-t border-border bg-surface">
         <Container>

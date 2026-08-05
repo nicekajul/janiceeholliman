@@ -1,5 +1,6 @@
 export type MediaCategory =
   | "Book Trailer"
+  | "Short Film"
   | "Podcasts"
   | "TV Interviews"
   | "About The Book";
@@ -15,6 +16,15 @@ export type MediaItem = {
 };
 
 export const mediaItems: MediaItem[] = [
+  {
+    id: "short-film",
+    youtubeId: "lhSbroNP9rM",
+    title: "I Am a Survivor – An Inspirational Short Film",
+    category: "Short Film",
+    source: "YouTube",
+    bookSlug: "i-am-a-survivor",
+    featured: true,
+  },
   {
     id: "trailer-1",
     youtubeId: "Irr_U-9T5fU",
@@ -125,6 +135,7 @@ export const mediaItems: MediaItem[] = [
 
 export const mediaCategories: MediaCategory[] = [
   "Book Trailer",
+  "Short Film",
   "Podcasts",
   "TV Interviews",
   "About The Book",
