@@ -14,7 +14,9 @@ import { getFeaturedMedia, mediaItems } from "@/content/media";
 import { videoTestimonials } from "@/content/testimonials";
 
 export default function Home() {
-  const featuredMedia = getFeaturedMedia();
+  const featuredMedia = getFeaturedMedia()
+    .filter((item) => item.id !== "short-film")
+    .slice(0, 2);
   const shortFilm = mediaItems.find((item) => item.id === "short-film");
   const featuredReviews = reviews.slice(0, 3);
   const featuredTestimonial = videoTestimonials[0];

@@ -23,7 +23,6 @@ export const mediaItems: MediaItem[] = [
     category: "Short Film",
     source: "YouTube",
     bookSlug: "i-am-a-survivor",
-    featured: true,
   },
   {
     id: "trailer-1",
